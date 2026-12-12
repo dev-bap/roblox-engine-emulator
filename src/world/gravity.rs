@@ -257,6 +257,12 @@ impl Gravity {
         self.stepping
     }
 
+    /// As while a step is under way.
+    #[cfg(test)]
+    pub(crate) fn set_stepping(&mut self, on: bool) {
+        self.stepping = on;
+    }
+
     /// Whether physics has moved a part.
     pub fn moved(&self, id: InstanceId) -> bool {
         self.flight.contains_key(&id)
